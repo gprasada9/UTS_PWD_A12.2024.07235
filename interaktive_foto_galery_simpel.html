@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Toko Buku Pustaka Ilmu</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      /* 2. Warna Latar diubah agar konsisten */
+      background-color: #fdfaf6; 
+    }
+
+    h1 {
+      /* 3. Warna Teks diubah agar konsisten */
+      color: #4a3728;
+    }
+
+    /* Gambar utama */
+    #gambarUtama {
+      width: 350px;
+      height: 250px;
+      border-radius: 10px;
+      /* 4. Warna Border diubah agar konsisten */
+      border: 2px solid #4a3728; 
+      margin: 10px;
+      object-fit: cover; /* Agar gambar pas */
+    }
+
+    /* Barisan gambar kecil */
+    .thumbnails img {
+      width: 80px;
+      height: 60px;
+      margin: 5px;
+      cursor: pointer;
+      opacity: 0.6;
+      border-radius: 5px;
+      object-fit: cover; /* Agar gambar pas */
+    }
+
+    /* Saat gambar diklik atau diarahkan mouse */
+    .thumbnails img:hover, 
+    .thumbnails img.aktif {
+      opacity: 1;
+      /* 5. Warna Border Aktif diubah agar konsisten */
+      border: 2px solid #5d4037;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Galeri Buku Pustaka Ilmu</h1>
+
+  <img id="gambarUtama" src="asset/fiksi1.jpg" alt="Gambar Utama">
+
+  <div class="thumbnails">
+    <img src="asset/fiksi1.jpg" alt="Bumi - Tere Liye" onclick="gantiGambar(this)" class="aktif">
+    <img src="asset/nonfiksi1.jpg" alt="Filosofi Teras" onclick="gantiGambar(this)">
+    <img src="asset/anak1.jpg" alt="Cerita Nabi" onclick="gantiGambar(this)">
+    <img src="asset/fiksi2.jpg" alt="Laskar Pelangi" onclick="gantiGambar(this)">
+    <img src="asset/nonfiksi2.jpg" alt="Sapiens" onclick="gantiGambar(this)">
+  </div>
+
+  <script>
+    // Fungsi JavaScript ini tidak perlu diubah, sudah benar.
+    function gantiGambar(gambarKecil) {
+      // Ubah gambar utama sesuai gambar kecil yang diklik
+      document.getElementById("gambarUtama").src = gambarKecil.src;
+      
+      // Update alt text gambar utama agar sesuai thumbnail
+      document.getElementById("gambarUtama").alt = gambarKecil.alt;
+
+      // Hilangkan status aktif dari semua gambar kecil
+      let semuaGambar = document.querySelectorAll(".thumbnails img");
+      for (let i = 0; i < semuaGambar.length; i++) {
+        semuaGambar[i].classList.remove("aktif");
+      }
+
+      // Tambahkan status aktif pada gambar yang diklik
+      gambarKecil.classList.add("aktif");
+    }
+  </script>
+
+</body>
+</html>

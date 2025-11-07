@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ - Toko Buku Pustaka Ilmu</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      /* 2. Warna Latar diubah */
+      background-color: #fdfaf6;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      /* 3. Warna Teks Judul diubah */
+      color: #4a3728;
+    }
+
+    /* Kotak FAQ */
+    .faq {
+      background-color: white;
+      border-radius: 5px;
+      margin: 10px auto;
+      padding: 10px;
+      width: 80%;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .pertanyaan {
+      font-weight: bold;
+      cursor: pointer;
+      /* 4. Warna Pertanyaan diubah */
+      background-color: #EFEBE9; 
+      padding: 10px;
+      border-radius: 5px;
+      position: relative;
+     padding-right: 30px; /* Beri ruang untuk ikon */
+    }
+
+    .jawaban {
+      display: none; /* disembunyikan dulu */
+      padding: 10px;
+      margin-top: 5px;
+      /* 5. Warna Jawaban diubah */
+      background-color: #fdfaf6;
+      border-left: 3px solid #5d4037;
+    }
+    .pertanyaan::after {
+  content: '▼'; /* Ini adalah ikon panah ke bawah */
+  font-size: 12px;
+  position: absolute;
+  right: 15px;
+  top: 12px;
+}
+  </style>
+</head>
+<body>
+
+  <h2>FAQ - Toko Buku Pustaka Ilmu</h2>
+
+  <div class="faq">
+    <div class="pertanyaan" onclick="tampilJawaban(1)">
+      1. Apakah semua buku yang dijual original?
+    </div>
+    <div class="jawaban" id="jawaban1">
+      Ya, kami hanya menjual buku-buku original yang dipasok langsung dari penerbit resmi.
+    </div>
+  </div>
+
+  <div class="faq">
+    <div class="pertanyaan" onclick="tampilJawaban(2)">
+      2. Apakah Pustaka Ilmu menerima pembelian online?
+    </div>
+    <div class="jawaban" id="jawaban2">
+      Ya, kami menerima pembelian secara online melalui website resmi ini. Silakan tambahkan buku ke keranjang dan ikuti proses checkout.
+    </div>
+  </div>
+
+  <div class="faq">
+    <div class="pertanyaan" onclick="tampilJawaban(3)">
+      3. Berapa lama proses pengiriman pesanan?
+    </div>
+    <div class="jawaban" id="jawaban3">
+      Proses pengemasan memakan waktu 1-2 hari kerja. Lama pengiriman tergantung pada lokasi Anda dan layanan kurir yang dipilih (reguler atau ekspres).
+    </div>
+  </div>
+
+  <script>
+    // Fungsi JavaScript ini tidak perlu diubah
+    function tampilJawaban(no) {
+      var jawaban = document.getElementById("jawaban" + no);
+      if (jawaban.style.display === "none") {
+        jawaban.style.display = "block";
+      } else {
+        jawaban.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>

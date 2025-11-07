@@ -1,0 +1,238 @@
+/* mengatur gaya umum body */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0; 
+      background-color: #fdfaf6; /* WARNA BARU (Beige) */
+    }
+
+    /* CSS Navigasi lama (tidak terpakai di toko-buku.html, tapi dibiarkan) */
+    nav {
+      background-color: #125d8a;
+       display: flex; 
+      justify-content: center;
+      padding: 8px;
+      position:sticky;
+      top:100px;
+      gap:6px;
+      z-index: 999;
+    }
+    
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+
+    nav a:hover {
+      background-color: #f00707;
+    }
+    /* Akhir CSS Navigasi lama */
+
+
+    /* Struktur utama halaman (Sudah Benar) */
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 3fr; /* 1 bagian sidebar, 3 bagian konten */
+      gap: 10px;
+      padding: 20px;
+      padding-top: 30px;
+    }
+
+    .sidebar {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      height: fit-content;
+    }
+
+    /* =================================== */
+    /* === PERBAIKAN KODE ADA DI SINI === */
+    /* =================================== */
+    .content {
+      background-color: white;
+      /* BARIS "grid-template-columns: 1fr 3fr;" TELAH DIHAPUS DARI SINI */
+      padding: 20px;
+      border-radius: 10px;
+     box-shadow: 0 0 50px rgba(74, 55, 40, 0.2); /* Warna shadow disesuaikan */
+    }
+
+   /* Katalog Produk (Sudah Benar) */
+    .catalog-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+      gap: 10px;
+      padding: 10px 0;
+    }
+
+    .product-card {
+      width: auto;
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease; 
+      scroll-snap-align: start;
+    }
+
+    .product-card img {
+      width: 70%;
+           border-radius: 15px 15px 0 0;
+           aspect-ratio: 4 / 5;  /* Memaksa gambar memiliki rasio 4:5 (umum untuk buku) */
+           object-fit: cover;    /* Memotong/mengisi gambar agar pas tanpa merusak rasio */
+    }
+
+    .product-card h3 {
+      margin: 10px 0 5px;
+      color: #333;
+    }
+
+    .product-card .price {
+      color: #4a3728;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .product-card button {
+      background-color: #5d4037;
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-bottom: 15px;
+    }
+       
+    .product-card button:hover {
+      background-color: #4a3728;
+      transform: scale(1.05);
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    }
+  
+  section {
+     scroll-margin-top: 170px;
+  }
+     
+
+    /* =================================== */
+    /* === PERBAIKAN FOOTER ADA DI SINI === */
+    /* =================================== */
+    footer {
+      background-color: #4a3728; /* WARNA DIUBAH AGAR SESUAI TEMA */
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+
+          /* ==== RESPONSIVE DESIGN (Sudah Benar) ==== */
+    
+         /* Tablet */
+        @media (max-width: 992px) { 
+        .container {
+            grid-template-columns: 1fr;
+          }
+        }
+  
+        /* HP kecil */ 
+        @media (max-width: 600px) {
+          nav {
+            flex-direction: column;
+            align-items: center;    
+          }
+          nav {
+            position: static;
+          }
+        }
+        /* === BAGIAN GAYA FORMULIR KONTAK === */
+
+#contactForm {
+  max-width: 500px;
+  margin: 30px auto;
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  /* Kita gunakan bayangan yang konsisten dengan .content */
+  box-shadow: 0 0 50px rgba(74, 55, 40, 0.2); 
+}
+
+#contactForm label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Mengatur input teks dan textarea */
+#contactForm input[type="text"],
+#contactForm input[type="email"],
+#contactForm textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+/* Mengatur tombol kirim */
+#contactForm button {
+  background-color: #5d4037;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+#contactForm button:hover {
+  background-color: #4a3728;
+}
+
+/* Mengatur pesan error dan sukses */
+#contactForm .error {
+  color: red;
+  font-size: 13px;
+}
+
+#contactForm .success {
+  color: green;
+  font-weight: bold;
+  text-align: center;
+}
+/* === GAYA KARTU PROMO === */
+.kartu-promo {
+  /* Memberi bayangan merah lembut, sesuai warna tombol promo */
+  box-shadow: 0 4px 15px rgba(192, 57, 43, 0.3); 
+}
+
+.kartu-promo:hover {
+  /* Saat di-hover, bayangan lebih kuat & kartu naik lebih tinggi */
+  box-shadow: 0 8px 25px rgba(192, 57, 43, 0.5);
+  transform: translateY(-12px); 
+}
+/* === ANIMASI FADE-IN === */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === Terapkan Animasinya (Blok 2 di sini) === */
+.sidebar, .content {
+  animation: fadeIn 0.6s ease-out;
+}
+/* === AKHIR STYLE BUKU.CSS === */
